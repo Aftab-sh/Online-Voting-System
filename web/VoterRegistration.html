@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Voter Registration</title>
+    <script type="text/javascript">
+      
+        function vname() {
+            var x = document.getElementById('t1').value.trim();
+            var y = /^[A-Za-z ]{4,}$/;
+            if (y.test(x)) {
+                document.getElementById('s1').innerHTML = "";
+                return true;
+            } else {
+                document.getElementById('s1').innerHTML = "Name must contain only letters and min 4";
+                return false;
+            }
+        }
+
+      
+        function fname() {
+            var x = document.getElementById('t2').value.trim();
+            var y = /^[A-Za-z ]{4,}$/;
+            if (y.test(x)) {
+                document.getElementById('s2').innerHTML = "";
+                return true;
+            } else {
+                document.getElementById('s2').innerHTML = "Father's name must contain only letters and min 4";
+                return false;
+            }
+        }
+
+      
+        function mname() {
+            var x = document.getElementById('t3').value.trim();
+            var y = /^[A-Za-z ]{4,}$/;
+            if (y.test(x)) {
+                document.getElementById('s3').innerHTML = "";
+                return true;
+            } else {
+                document.getElementById('s3').innerHTML = "Mother's name must contain only letters and min 4";
+                return false;
+            }
+        }
+
+      
+        function dob() {
+            var x = document.getElementById('t4').value.trim();
+            if (x !== "") {
+                // Check if date is not in the future
+                var today = new Date();
+                var selectedDate = new Date(x);
+                if (selectedDate > today) {
+                    document.getElementById('s4').innerHTML = "Date of birth cannot be in the future";
+                    return false;
+                }
+                document.getElementById('s4').innerHTML = "";
+                return true;
+            } else {
+                document.getElementById('s4').innerHTML = "Please select DOB";
+                return false;
+            }
+        }
+
+        function gender() {
+            var genderOptions = document.getElementsByName('x');
+            var isChecked = false;
+            for (var i = 0; i < genderOptions.length; i++) {
+                if (genderOptions[i].checked) {
+                    isChecked = true;
+                    break;
+                }
+            }
+            if (isChecked) {
+                document.getElementById('s5').innerHTML = "";
+                return true;
+            } else {
+                document.getElementById('s5').innerHTML = "Please select gender";
+                return false;
+            }
+        }
+
+        function address() {
+            var x = document.getElementById('t6').value.trim();
+            if (x.length >= 5) {
+                document.getElementById('s6').innerHTML = "";
+                return true;
+            } else {
+                document.getElementById('s6').innerHTML = "Address must be at least 5 characters";
+                return false;
+            }
+        }
+
+        function state() {
+            var x = document.getElementById('t7').value.trim();
+            var y = /^[A-Za-z ]+$/;
+            if (y.test(x)) {
+                document.getElementById('s7').innerHTML = "";
+                return true;
+            } else {
+                document.getElementById('s7').innerHTML = "State must contain only letters";
+                return false;
+            }
+        }
+
+        function district() {
+            var x = document.getElementById('t8').value.trim();
+            var y = /^[A-Za-z ]+$/;
+            if (y.test(x)) {
+                document.getElementById('s8').innerHTML = "";
+                return true;
+            } else {
+                document.getElementById('s8').innerHTML = "District must contain only letters";
+                return false;
+            }
+        }
+
+        function pincode() {
+            var x = document.getElementById('t9').value.trim();
+            var regex = /^[0-9]{6}$/;
+            if (regex.test(x)) {
+                document.getElementById('s9').innerHTML = "";
+                return true;
+            } else {
+                document.getElementById('s9').innerHTML = "Pincode must be 6 digits";
+                return false;
+            }
+        }
+
+        function phone() {
+            var x = document.getElementById('t10').value.trim();
+            var regex = /^[0-9]{10}$/;
+            if (regex.test(x)) {
+                document.getElementById('s10').innerHTML = "";
+                return true;
+            } else {
+                document.getElementById('s10').innerHTML = "Phone must be 10 digits";
+                return false;
+            }
+        }
+
+        function email() {
+            var x = document.getElementById('t11').value.trim();
+            var y = /^\w{3,30}@gmail\.com$/;
+            if (y.test(x)) {
+                document.getElementById('s11').innerHTML = "";
+                return true;
+            } else {
+                document.getElementById('s11').innerHTML = "Invalid Email format (use Gmail)";
+                return false;
+            }
+        }
+
+        function Aadharnumber() {
+            var x = document.getElementById('t12').value.trim();
+            var regex = /^[0-9]{12}$/;
+            if (regex.test(x)) {
+                document.getElementById('s12').innerHTML = "";
+                return true;
+            } else {
+                document.getElementById('s12').innerHTML = "Aadhar must be 12 digits";
+                return false;
+            }
+        }
+
+        function age() {
+            var x = document.getElementById('t13').value.trim();
+            if (!isNaN(x) && parseInt(x) >= 18) {
+                document.getElementById('s13').innerHTML = "";
+                return true;
+            } else {
+                document.getElementById('s13').innerHTML = "Age must be 18 or above";
+                return false;
+            }
+        }
+
+        function password() {
+            var x = document.getElementById('t14').value.trim();
+            if (x.length >= 6) {
+                document.getElementById('s14').innerHTML = "";
+                return true;
+            } else {
+                document.getElementById('s14').innerHTML = "Password must be at least 6 characters";
+                return false;
+            }
+        }
+
+        function demo() {
+            for (var i = 1; i <= 14; i++) {
+                document.getElementById("s" + i).innerHTML = "";
+            }
+            
+            if (vname() && fname() && mname() && dob() && gender() &&address() && state() && district() && pincode() && 
+                phone() && email() && Aadharnumber() && age() && password())
+        {
+                document.forms["form1"].submit();
+            }
+        }
+    </script>
+   <style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #6dd5ed, #2193b0);
+        margin: 0;
+        padding: 0;
+    }
+
+    #mymenu {
+        background: #2c3e50;
+        color: white;
+        padding: 15px;
+        text-align: center;
+        font-size: 20px;
+        letter-spacing: 1px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    }
+
+    #mydata {
+        margin: 40px auto;
+        width: 60%;
+        background-color: white;
+        padding: 40px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        border-radius: 12px;
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+        color: #2c3e50;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    td {
+        padding: 12px;
+        vertical-align: top;
+        font-weight: bold;
+        color: #333;
+    }
+
+    input[type="text"], 
+    input[type="date"], 
+    input[type="password"] {
+        width: 95%;
+        padding: 12px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    input[type="text"]:focus, 
+    input[type="date"]:focus, 
+    input[type="password"]:focus {
+        border-color: #2980b9;
+        box-shadow: 0 0 8px rgba(41, 128, 185, 0.5);
+        outline: none;
+    }
+
+    .B {
+        background: #2980b9;
+        color: white;
+        padding: 12px 30px;
+        border: none;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .B:hover {
+        background: #1c5980;
+        transform: scale(1.05);
+    }
+
+    font[id^="s"] {
+        color: red;
+        font-size: 12px;
+        font-weight: normal;
+    }
+
+    /* Gender radio buttons */
+    input[type="radio"] {
+        margin: 0 5px;
+    }
+    
+    @media screen and (max-width: 768px) {
+    #mydata {
+        width: 90%;   /* tablet pe form almost full width */
+        padding: 20px;
+    }
+
+    table, td {
+        display: block;
+        width: 100%;
+    }
+
+    td {
+        margin-bottom: 15px;
+    }
+
+    input[type="text"], 
+    input[type="date"], 
+    input[type="password"] {
+        width: 100%; /* mobile pe full width */
+    }
+
+    .B {
+        width: 100%;  /* button bhi full width ho jaye */
+    }
+}
+
+@media screen and (max-width: 480px) {
+    h2 {
+        font-size: 18px;
+    }
+
+    td {
+        font-size: 14px;
+    }
+}
+
+
+
+</style>
+
+</head>
+<body>
+
+
+    <div id="mymenu">
+        <ul>
+            <li>Voter Registration</li>
+        </ul>
+    </div>
+
+    <div id="mydata">
+        <center>
+            <h2>Register</h2>
+            <form action="VoterRegisjava" name="form1" method="post">
+                <table cellpadding="10">
+                    <tr>
+                        <td>Voter Name</td>
+                        <td>
+                            <input type="text" name="u1" id="t1" placeholder="Enter Candidate Name" onblur="vname()">
+                            <br><font id="s1"></font>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Enter Father's Name</td>
+                        <td><input type="text" name="u2" id="t2" placeholder="Enter Father's Name" onblur="fname()">
+                        <br><font id="s2"></font></td>
+                    </tr>
+                    
+                    <tr>
+                        <td>Enter Mother's Name</td>
+                        <td><input type="text" name="u3" id="t3" placeholder="Enter Mother's Name" onblur="mname()">
+                        <br><font id="s3"></font></td>
+                    </tr>
+                    
+                    <tr>
+                        <td>Enter date of birth</td>
+                        <td><input type="date" name="u4" id="t4" placeholder="Enter date of birth" onblur="dob()">
+                        <br><font id="s4"></font></td>
+                    </tr>
+                    
+                    <tr>
+                        <td>Enter gender</td>
+                        <td>
+                            Male<input type="radio" value="Male" name="x">
+                            Female<input type="radio" value="Female" name="x">
+                            other<input type="radio" value="other" name="x">
+                            <br><font id="s5"></font>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>Enter Address</td>
+                        <td><input type="text" name="u5" id="t6" placeholder="Enter Address" onblur="address()">
+                        <br><font id="s6"></font></td>
+                    </tr>
+                    
+                    <tr>
+                        <td>Enter State</td>
+                        <td><input type="text" name="u6" id="t7" placeholder="Enter state" onblur="state()">
+                        <br><font id="s7"></font></td>
+                    </tr>
+                    
+                    <tr>
+                        <td>Enter District</td>
+                        <td><input type="text" name="u7" id="t8" placeholder="Enter District" onblur="district()">
+                        <br><font id="s8"></font></td>
+                    </tr>
+                    
+                    <tr>
+                        <td>Enter Pincode</td>
+                        <td><input type="text" name="u8" id="t9" placeholder="Enter Pincode" onblur="pincode()">
+                        <br><font id="s9"></font></td>
+                    </tr>
+                    
+                    <tr>
+                        <td>Enter Mobile No.</td>
+                        <td><input type="text" name="u9" id="t10" placeholder="Enter Mobile No." onblur="phone()">
+                        <br><font id="s10"></font></td>
+                    </tr>
+                    
+                    <tr>
+                        <td>Enter Email</td>
+                        <td><input type="text" name="u10" id="t11" placeholder="Enter Email" onblur="email()">
+                        <br><font id="s11"></font></td>
+                    </tr>
+           
+                    <tr>
+                        <td>Enter Aadhar Number</td>
+                        <td><input type="text" name="u11" id="t12" placeholder="enter Aadhar Number" onblur="Aadharnumber()">
+                        <br><font id="s12"></font></td>
+                    </tr>  
+          
+                    <tr>
+                        <td>Enter Age</td>
+                        <td><input type="text" name="u12" id="t13" placeholder="Enter Age" onblur="age()">
+                        <br><font id="s13"></font></td>
+                    </tr>
+                    
+                    <tr>
+                        <td>Enter Password</td>
+                        <td><input type="password" name="u13" id="t14" placeholder="Enter Password" onblur="password()">
+                        <br><font id="s14"></font></td>
+                    </tr>
+                    
+                    <tr>
+                        <th colspan="2"><input type="button" class="B" onclick="demo()" value="Insert"></th>
+                    </tr>
+                </table>
+            </form>
+        </center>
+    </div>
+</body>
+</html>

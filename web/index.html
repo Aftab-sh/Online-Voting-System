@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Select Login Role</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #6dd5ed, #2193b0);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      position: relative;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
+      width: 90%;
+      max-width: 1000px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 40px;
+      color: #fff;
+      font-size: 32px;
+      text-shadow: 1px 1px 6px rgba(0,0,0,0.3);
+    }
+
+    .info-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      text-decoration: none;
+      color: white;
+      background: linear-gradient(135deg, #e67e22, #d35400);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.3s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .info-btn:hover {
+      background: linear-gradient(135deg, #d35400, #e67e22);
+      transform: scale(1.05);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    }
+
+    .roles {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .role {
+      flex: 1;
+      min-width: 250px;
+      max-width: 300px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 15px;
+      padding: 25px 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+      backdrop-filter: blur(5px);
+    }
+
+    .role:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    }
+
+    .role h3 {
+      background: linear-gradient(135deg, #2980b9, #3498db);
+      color: white;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 20px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    ul li {
+      margin: 12px 0;
+    }
+
+    ul li a {
+      text-decoration: none;
+      color: #333;
+      background: white;
+      padding: 12px 18px;
+      display: block;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.3s;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    }
+
+    ul li a:hover {
+      background: #3498db;
+      color: white;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .roles {
+        flex-direction: column;
+        align-items: center;
+      }
+      .role {
+        width: 90%;
+      }
+      .info-btn {
+        top: 15px;
+        right: 15px;
+        padding: 8px 14px;
+      }
+      h2 {
+        font-size: 28px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 30px 20px;
+      }
+      h2 {
+        font-size: 24px;
+      }
+      .role h3 {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- View Information Button -->
+    <a href="Information.html" class="info-btn">View Information</a>
+
+    <h2>Select Login Role</h2>
+    <div class="roles">
+      <!-- Admin -->
+      <div class="role">
+        <h3>Admin</h3>
+        <ul>
+          <li><a href="Admin.jsp">Admin Login</a></li>
+        </ul>
+      </div>
+
+      <!-- Candidate -->
+      <div class="role">
+        <h3>Candidate</h3>
+        <ul>
+          <li><a href="Candidate Registration.html">Candidate Registration</a></li>
+          <li><a href="CandidateLogin.jsp">Candidate Login</a></li>
+        </ul>
+      </div>
+
+      <!-- Voter -->
+      <div class="role">
+        <h3>Voter</h3>
+        <ul>
+          <li><a href="VoterRegistration.html">Voter Registration</a></li>
+          <li><a href="VoterLogin.jsp">Voter Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
