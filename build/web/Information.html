@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Election Management System - Project Overview</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h2 {
+            color: #1e3c72;
+            margin-top: 30px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #1e3c72;
+            padding-bottom: 5px;
+        }
+
+        p {
+            line-height: 1.6;
+            margin: 10px 0;
+        }
+
+        ul {
+            margin: 10px 0 20px 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .highlight {
+            color: #2a5298;
+            font-weight: bold;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media screen and (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>Election Management System - Project Overview</header>
+
+<div class="container">
+
+    <!-- Home Page Flow -->
+    <div class="section">
+        <h2>Home Page</h2>
+        <p>The system home page provides the following options:</p>
+        <ul>
+            <li>Voter Registration</li>
+            <li>Voter Login</li>
+            <li>Candidate Registration</li>
+            <li>Candidate Login</li>
+            <li>Admin Login</li>
+        </ul>
+    </div>
+
+    <!-- Voter Flow -->
+    <div class="section">
+        <h2>Voter Flow</h2>
+        <p>Voter operations in the system include:</p>
+        <ul>
+            <li><span class="highlight">Registration:</span> A voter first registers by filling out personal information and setting a password.</li>
+            <li>After registration, the voter waits for admin approval and generation of a unique <strong>Voter ID</strong>.</li>
+            <li><span class="highlight">Viewing Voter Details:</span> Once approved, the voter can access their details using their name and password.</li>
+            <li><span class="highlight">Login:</span> Using the assigned Voter ID and name, the voter logs in to their dashboard.</li>
+            <li><span class="highlight">Dashboard Options:</span> 
+                <ul>
+                    <li>Give Vote – allowed only after admin starts the election.</li>
+                    <li>Edit Profile – update personal information if needed.</li>
+                    <li>View Results – accessible after the election ends.</li>
+                    <li>Logout</li>
+                </ul>
+            </li>
+            <li>Voting is strictly <strong>one vote per voter</strong> and duplicates are not allowed.</li>
+        </ul>
+    </div>
+
+    <!-- Candidate Flow -->
+    <div class="section">
+        <h2>Candidate Flow</h2>
+        <p>Candidate operations include:</p>
+        <ul>
+            <li><span class="highlight">Registration:</span> Candidates register and wait for admin to assign a <strong>Candidate ID</strong>.</li>
+            <li>After receiving ID, candidates log in using their name and Candidate ID.</li>
+            <li><span class="highlight">Dashboard:</span>
+                <ul>
+                    <li>View total votes received</li>
+                    <li>Edit Profile</li>
+                    <li>View Results</li>
+                    <li>Logout</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Admin Flow -->
+    <div class="section">
+        <h2>Admin Flow</h2>
+        <p>The admin has complete control over the election process:</p>
+        <ul>
+            <li>Login using pre-set username and password.</li>
+            <li>Access to the admin dashboard with the following features:</li>
+            <ul>
+                <li>Manage Elections – Start, End, and Declare Results.</li>
+                <li>Manage Voter Requests – Approve, Reject, View all registered voters, and Delete voters if needed.</li>
+                <li>Manage Candidate Requests – Approve, Reject, Assign IDs, View all candidates, and Delete if required.</li>
+                <li>Monitor Voting Status – View number of votes cast and pending voters.</li>
+            </ul>
+        </ul>
+    </div>
+
+    <!-- System Highlights -->
+    <div class="section">
+        <h2>System Highlights</h2>
+        <ul>
+            <li>All forms have proper validation to prevent incorrect or empty data submission.</li>
+            <li>Each voter can vote only once to maintain election integrity.</li>
+            <li>Both voters and candidates can update their profiles after registration.</li>
+            <li>Admin can control the election timeline and monitor system activity in real-time.</li>
+            <li>The system is responsive and works on both desktop and mobile devices.</li>
+        </ul>
+    </div>
+
+</div>
+
+</body>
+</html>
